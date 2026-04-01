@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+
+  --color-bg: #F4F2EE;
+  --color-bg2: #ECEAE4;
+  --color-bg3: #E4E1D8;
+  --color-text: #1C1A16;
+  --color-text2: #5A5750;
+  --color-text3: #9E9B93;
+  --color-accent: #C8622A;
+  --color-accent2: #A34D1E;
+  --color-accent-lt: #FDF1EB;
+  --color-blue: #1E4DA8;
+  --color-blue-lt: #EBF0FC;
+  --color-teal: #0A5E49;
+  --color-teal-lt: #E2F5EF;
+  --color-amber: #8A5A00;
+  --color-amber-lt: #FDF5E0;
+  --color-rose: #9B2042;
+  --color-rose-lt: #FDEDF1;
+  --color-green: #2E9E5B;
+
+  --radius-radius-lg: 20px;
+  --radius-radius-xl: 28px;
+
+  --shadow-md: 0 2px 12px rgba(0,0,0,0.09), 0 8px 32px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.13);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans leading-relaxed overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center font-medium rounded-full px-5 py-2 transition-all cursor-pointer text-sm;
+  }
+  .btn-ghost {
+    @apply border border-black/15 hover:border-accent hover:text-accent;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent2 shadow-md;
+  }
+  .mcard {
+    @apply bg-white border border-black/10 rounded-radius-lg p-6 cursor-pointer transition-all shadow-sm hover:-translate-y-1 hover:shadow-md hover:border-black/15;
+  }
+  .tag {
+    @apply text-[10px] px-2 py-0.5 rounded-full font-medium;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.14);
+  border-radius: 10px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.75); }
+}
+
+.animate-pulse-custom {
+  animation: pulse 2s infinite;
+}
